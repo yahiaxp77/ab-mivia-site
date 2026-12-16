@@ -132,8 +132,8 @@ p { margin: 0; }
     linear-gradient(112deg, transparent 0 58%, rgba(255,255,255,.75) 58% 63%, transparent 63% 67%, rgba(255,255,255,.45) 67% 69%, transparent 69%),
     linear-gradient(180deg, #E4F1EF 0%, var(--bg) 100%);
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
-.hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; max-width: 780px; }
 .hero h1 em { font-style: normal; color: var(--glass); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-note { font-size: .9375rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; }
@@ -276,6 +276,7 @@ p { margin: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { padding: 14px 16px; border-radius: 8px; font-weight: 600; }
 .form-status.ok { background: var(--glass-soft); color: var(--glass-deep); }
+.form-status.pending { background: var(--glass-soft); color: var(--ink); }
 .form-status.ko { background: #FBE4E0; color: #7A1D14; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
@@ -401,8 +402,7 @@ p { margin: 0; }
 <div class="hero-actions"><a class="btn btn-urgent" href="tel:+33608579340"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Appeler le 06 08 57 93 40</a><a class="btn btn-ghost" href="#devis">Demander un devis</a></div>
 <p class="hero-note"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> 112-114 rue Gabriel Péri, 69200 Vénissieux</span></p>
 </div>
-<div class="hero-visual"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85" alt="Façade vitrée contemporaine, illustration de nos travaux de vitrerie" width="640" height="520" fetchpriority="high">
-<div class="stamp"><div><small>De père en fils</small><b>depuis 1984</b></div></div></div>
+
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
@@ -573,7 +573,7 @@ p { margin: 0; }
 <h2 id="donnees">Données personnelles</h2>
 <p>Le formulaire de devis collecte votre nom, votre téléphone, votre commune, votre e-mail (facultatif) et votre message. Ces données sont utilisées pour répondre à votre demande et sont transmises via FormSubmit, un service externe d’acheminement des e-mails, vers yahiaxp86@gmail.com. Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:abmivia@gmail.com">abmivia@gmail.com</a>.</p>
 <h2>Cookies</h2><p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience.</p>
-<h2>Propriété intellectuelle</h2><p>Le logo et les contenus du site appartiennent à AB MIVIA. Les visuels des prestations sont des illustrations 3D créées pour montrer le type d’intervention ; ils ne représentent pas des chantiers réels d’AB MIVIA.</p>
+<h2>Propriété intellectuelle</h2><p>Le logo et les contenus du site appartiennent à AB MIVIA. Les photos des prestations sont des images d’illustration provenant d’Unsplash ; elles ne représentent pas des chantiers réels d’AB MIVIA.</p>
 </div></div></section>
 </template><template id="t-depannage-vitrage">
 <section class="page-hero"><div class="wrap page-hero-grid">
@@ -951,44 +951,6 @@ p { margin: 0; }
     });
   }
 
-  function makeServiceScene(kind) {
-    var labels = {
-      vitrage: "Remplacement d'un vitrage",
-      double: "Réparation d'un double vitrage",
-      miroir: "Pose d'un miroir sur mesure",
-      credence: "Installation d'une crédence en verre",
-      douche: "Réparation d'une paroi de douche",
-      vitrine: "Remplacement d'une vitrine de magasin"
-    };
-    var work = {
-      vitrage: '<rect x="76" y="71" width="317" height="242" rx="5" fill="#D6E4E5" stroke="#667C7D" stroke-width="12"/><rect x="91" y="86" width="287" height="211" fill="url(#glass)"/><path d="M235 87v210M92 191h285" stroke="#F7FFFF" stroke-width="7" opacity=".8"/><path d="M104 101l75 39M260 244l82 41" stroke="#fff" stroke-width="3" opacity=".5"/><circle cx="356" cy="188" r="20" fill="#718B8B"/><circle cx="356" cy="188" r="12" fill="#C5E6E6"/><path d="M356 208v39" stroke="#586D6E" stroke-width="6"/>',
-      double: '<rect x="73" y="68" width="317" height="248" rx="5" fill="#D6E4E5" stroke="#667C7D" stroke-width="12"/><rect x="89" y="84" width="284" height="215" fill="url(#glass)"/><rect x="113" y="105" width="245" height="174" fill="none" stroke="#F8FFFF" stroke-width="7" opacity=".9"/><path d="M101 95v194M369 95v194" stroke="#71B8BB" stroke-width="5"/><path d="M120 298l17 14h244l-17-14" fill="#7B9C9C"/><path d="M137 312v16M381 312v16" stroke="#536B6C" stroke-width="5"/><path d="M116 132h20M116 151h20" stroke="#2B777A" stroke-width="5"/>',
-      miroir: '<rect x="103" y="60" width="249" height="265" rx="14" fill="#8D7770"/><rect x="115" y="72" width="225" height="241" rx="9" fill="url(#mirror)" stroke="#E8F4F4" stroke-width="7"/><path d="M132 91l106 0-106 144z" fill="#fff" opacity=".42"/><circle cx="125" cy="196" r="13" fill="#6F8282"/><circle cx="125" cy="196" r="7" fill="#C5E6E6"/><circle cx="330" cy="196" r="13" fill="#6F8282"/><circle cx="330" cy="196" r="7" fill="#C5E6E6"/><path d="M83 325h290" stroke="#77645E" stroke-width="8"/><rect x="90" y="334" width="275" height="14" rx="5" fill="#B9957A"/>',
-      credence: '<rect x="75" y="74" width="316" height="155" fill="#EFE8DD"/><path d="M75 229h316v83H75z" fill="#8F765F"/><rect x="87" y="91" width="292" height="124" fill="url(#glass)" stroke="#7C9290" stroke-width="5"/><path d="M104 108l89 0-89 92z" fill="#fff" opacity=".45"/><rect x="119" y="265" width="63" height="47" rx="4" fill="#AEBEB9"/><rect x="193" y="265" width="63" height="47" rx="4" fill="#AEBEB9"/><rect x="267" y="265" width="103" height="47" rx="4" fill="#AEBEB9"/><path d="M313 229v-31q0-24 22-24t22 24v9" fill="none" stroke="#5C7776" stroke-width="9"/><circle cx="357" cy="209" r="8" fill="#688988"/>',
-      douche: '<rect x="90" y="62" width="298" height="266" rx="4" fill="#DCE8E6"/><path d="M109 77h260v231H109z" fill="url(#glass)" stroke="#738A89" stroke-width="9"/><path d="M249 81v223" stroke="#FAFFFF" stroke-width="8"/><path d="M260 81v223" stroke="#7AA2A3" stroke-width="4"/><path d="M120 93l89 0-89 126z" fill="#fff" opacity=".38"/><rect x="239" y="132" width="29" height="15" rx="5" fill="#698282"/><rect x="239" y="238" width="29" height="15" rx="5" fill="#698282"/><path d="M94 328h302" stroke="#859A96" stroke-width="8"/><path d="M315 99v-24q0-17 18-17t18 17v18" fill="none" stroke="#7D9290" stroke-width="7"/>',
-      vitrine: '<rect x="59" y="65" width="354" height="250" fill="#263A3B" stroke="#4E6464" stroke-width="12"/><rect x="75" y="81" width="322" height="219" fill="url(#glass)"/><path d="M235 82v217M77 265h318" stroke="#526E70" stroke-width="8"/><path d="M93 100l121 0-121 139z" fill="#fff" opacity=".42"/><rect x="97" y="272" width="70" height="25" fill="#B4C8C5"/><rect x="175" y="246" width="44" height="51" fill="#D7E5E1"/><rect x="273" y="253" width="88" height="44" rx="3" fill="#A9C6C1"/><path d="M120 252h31M184 236h26" stroke="#EAA35D" stroke-width="7"/>'
-    };
-    var product = work[kind] || work.vitrage;
-    var label = labels[kind] || labels.vitrage;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#F4F8F6"/><stop offset="1" stop-color="#D5E4E1"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#D4F1F0" stop-opacity=".85"/><stop offset=".48" stop-color="#A7D5D5" stop-opacity=".48"/><stop offset="1" stop-color="#E9FAF8" stop-opacity=".92"/></linearGradient><linearGradient id="mirror" x2="1" y2="1"><stop stop-color="#EAF7F6"/><stop offset=".48" stop-color="#A9C5C6"/><stop offset="1" stop-color="#F8FFFF"/></linearGradient><linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#137F7A"/><stop offset="1" stop-color="#084F52"/></linearGradient><filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="640" height="400" fill="url(#wall)"/><path d="M0 323l640-49v126H0z" fill="#B9CBC7"/><path d="M0 342l640-51" stroke="#ECF4F0" stroke-width="7"/><path d="M28 0v323M610 0v283" stroke="#D3E1DD" stroke-width="3" opacity=".7"/><ellipse cx="267" cy="350" rx="236" ry="20" fill="#647C78" opacity=".2" filter="url(#shadow)"/>' + product + '<g stroke-linecap="round" stroke-linejoin="round"><path d="M430 335l22-91 46 2 8 89-35 3-10-60-10 60z" fill="#253C3C"/><path d="M444 329h33l-4 18h-43zM490 329h27l12 18h-40z" fill="#152727"/><path d="M435 185q-3-18 17-28l40 6q19 15 24 65l-11 60h-76l-7-55z" fill="url(#shirt)" stroke="#084F52" stroke-width="4"/><path d="M449 166l1 18 42 2 2-23" fill="#0B5E5C"/><circle cx="470" cy="132" r="24" fill="#C88962"/><path d="M445 128q1-29 26-30 23 2 25 27l-7-8-35 0z" fill="#F2A834" stroke="#BD741D" stroke-width="4"/><path d="M444 125h54" stroke="#FFD16B" stroke-width="5"/><path d="M440 190l-30 31-48-18" fill="none" stroke="#0F716D" stroke-width="17"/><path d="M363 203l-15-9" fill="none" stroke="#D99A70" stroke-width="13"/><path d="M510 192l-12 44-27 15" fill="none" stroke="#0F716D" stroke-width="16"/><path d="M471 251l-10 8" fill="none" stroke="#D99A70" stroke-width="12"/><path d="M351 183l-11 19 25 10 12-19z" fill="#344C4C"/><path d="M344 188l-25 29 11 8 26-28" fill="#718887"/><path d="M472 251l14-4 6 8-14 8z" fill="#E9A337"/></g><rect x="24" y="22" width="284" height="34" rx="17" fill="#10201F" opacity=".88"/><text x="40" y="45" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700">' + label + '</text><text x="510" y="379" fill="#47625F" font-family="Arial,sans-serif" font-size="12">AB MIVIA · VÉNISSIEUX</text></svg>';
-  }
-
-  function initServiceScenes() {
-    var scenes = [
-      { match: /double vitrage|vitrages isolants/i, kind: "double", alt: "Illustration 3D d'un vitrier qui répare une fenêtre à double vitrage" },
-      { match: /miroir/i, kind: "miroir", alt: "Illustration 3D d'un vitrier qui installe un miroir sur mesure" },
-      { match: /cuisine|crédence/i, kind: "credence", alt: "Illustration 3D d'un vitrier qui pose une crédence en verre dans une cuisine" },
-      { match: /douche/i, kind: "douche", alt: "Illustration 3D d'un vitrier qui répare une paroi de douche" },
-      { match: /magasin|vitrine/i, kind: "vitrine", alt: "Illustration 3D d'un vitrier qui remplace une vitrine de magasin" },
-      { match: /vitrage|vitre|verre|façade|urbain/i, kind: "vitrage", alt: "Illustration 3D d'un vitrier qui remplace une vitre avec des ventouses" }
-    ];
-    main.querySelectorAll('img[src*="images.unsplash.com"]').forEach(function (img) {
-      var scene = scenes.find(function (item) { return item.match.test(img.alt); }) || scenes[5];
-      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(makeServiceScene(scene.kind));
-      img.alt = scene.alt;
-    });
-  }
-
   function render(key) {
     var t = document.getElementById("t-" + key);
     main.replaceChildren(t.content.cloneNode(true));
@@ -996,7 +958,6 @@ p { margin: 0; }
     document.title = META[key].t;
     if (descTag) descTag.setAttribute("content", META[key].d);
     setNav(key);
-    initServiceScenes();
     initForm();
   }
 
@@ -1052,10 +1013,11 @@ p { margin: 0; }
       return ["Bonjour,", "", "Je souhaite un devis : " + v("f-service"), "Nom : " + v("f-nom"), "Téléphone : " + v("f-tel"),
         "E-mail : " + (v("f-email") || "-"), "Commune ou adresse : " + v("f-commune"), "", v("f-message"), "", "Merci."].join("\n");
     }
-    function openMail() {
+    function mailtoUrl() {
       var subject = "Demande de devis - " + form.querySelector("#f-service").value;
-      window.location.href = "mailto:" + mailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(messageText());
+      return "mailto:" + mailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(messageText());
     }
+    function openMail() { window.location.href = mailtoUrl(); }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       status.hidden = true;
@@ -1075,7 +1037,10 @@ p { margin: 0; }
       }
       var button = form.querySelector('button[type="submit"]');
       button.disabled = true;
-      fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      setStatus("pending", "Envoi de votre demande en cours…");
+      var controller = new AbortController();
+      var timeout = window.setTimeout(function () { controller.abort(); }, 15000);
+      fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form), signal: controller.signal })
         .then(function (r) {
           return r.json().then(function (result) {
             if (!r.ok || (result.success !== true && result.success !== "true")) throw new Error("FormSubmit delivery failed");
@@ -1086,9 +1051,16 @@ p { margin: 0; }
           setStatus("ok", "Merci, votre demande est envoyée. Nous vous recontactons rapidement.");
         })
         .catch(function () {
-          setStatus("ko", "L'envoi a échoué. Appelez-nous au " + form.getAttribute("data-phone") + " ou écrivez à " + mailTo + ".");
+          setStatus("ko", "L'envoi automatique a échoué. Vous pouvez réessayer ou ");
+          var fallback = document.createElement("a");
+          fallback.href = mailtoUrl();
+          fallback.textContent = "préparer un e-mail à " + mailTo;
+          status.appendChild(fallback);
         })
-        .then(function () { button.disabled = false; });
+        .then(function () {
+          window.clearTimeout(timeout);
+          button.disabled = false;
+        });
     });
   }
 
