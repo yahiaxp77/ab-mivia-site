@@ -132,7 +132,7 @@ p { margin: 0; }
     linear-gradient(112deg, transparent 0 58%, rgba(255,255,255,.75) 58% 63%, transparent 63% 67%, rgba(255,255,255,.45) 67% 69%, transparent 69%),
     linear-gradient(180deg, #E4F1EF 0%, var(--bg) 100%);
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
 .hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; max-width: 780px; }
 .hero h1 em { font-style: normal; color: var(--glass); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -402,7 +402,7 @@ p { margin: 0; }
 <div class="hero-actions"><a class="btn btn-urgent" href="tel:+33608579340"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Appeler le 06 08 57 93 40</a><a class="btn btn-ghost" href="#devis">Demander un devis</a></div>
 <p class="hero-note"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> 112-114 rue Gabriel Péri, 69200 Vénissieux</span></p>
 </div>
-
+<div class="hero-visual"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85" alt="Façade vitrée contemporaine, illustration de nos travaux de vitrerie" width="640" height="520" fetchpriority="high"><div class="stamp"><div><small>De père en fils</small><b>depuis 1984</b></div></div></div>
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
@@ -547,13 +547,13 @@ p { margin: 0; }
 <div class="prose"><span class="eyebrow">Devis</span><h2>Demandez votre devis</h2>
 <p>Indiquez le type de vitrage, les dimensions et votre commune. Nous vous répondons rapidement.</p>
 <p>Une vitre cassée en urgence ? Appelez directement le <a href="tel:+33608579340"><strong>06 08 57 93 40</strong></a>.</p></div>
-<form class="form" id="devis-form" novalidate data-endpoint="https://formsubmit.co/ajax/yahiaxp86@gmail.com" data-mail="yahiaxp86@gmail.com" data-phone="06 08 57 93 40" action="https://formsubmit.co/yahiaxp86@gmail.com" method="post"><input type="hidden" name="_subject" value="Nouvelle demande de devis - AB MIVIA"><input type="hidden" name="_template" value="table"><input type="hidden" name="_replyto" id="f-replyto"><div class="form-row"><div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" data-required aria-describedby="e-nom"><span class="err" id="e-nom" data-err-for="f-nom"></span></div><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" data-required aria-describedby="e-tel"><span class="err" id="e-tel" data-err-for="f-tel"></span></div></div><div class="form-row"><div class="field"><label for="f-email">E-mail (facultatif)</label><input id="f-email" name="email" type="email" autocomplete="email"></div><div class="field"><label for="f-commune">Commune ou adresse</label><input id="f-commune" name="commune" type="text" autocomplete="address-level2" data-required aria-describedby="e-commune"><span class="err" id="e-commune" data-err-for="f-commune"></span></div></div><div class="field"><label for="f-service">Prestation</label><select id="f-service" name="prestation"><option value="Dépannage et remplacement de vitrages">Dépannage et remplacement de vitrages</option><option value="Double vitrage">Double vitrage</option><option value="Miroirs sur mesure">Miroirs sur mesure</option><option value="Crédences de cuisine">Crédences de cuisine</option><option value="Parois de douche">Parois de douche</option><option value="Vitrines de magasin">Vitrines de magasin</option><option value="Autre demande">Autre demande</option></select></div><div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" rows="5" placeholder="Dimensions, nombre de vitres, étage, délai souhaité…"></textarea></div><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div><p class="consent">Ces informations servent uniquement à répondre à votre demande. Voir les <a href="#mentions-legales">mentions légales</a>.</p><div class="form-actions"><button class="btn btn-urgent" type="submit">Envoyer ma demande <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><span>ou appelez le <a href="tel:+33608579340"><strong>06 08 57 93 40</strong></a></span></div><p class="form-status" role="status" aria-live="polite" hidden></p><noscript><p>JavaScript est désactivé : écrivez-nous à <a href="mailto:yahiaxp86@gmail.com">yahiaxp86@gmail.com</a> ou appelez le 06 08 57 93 40.</p></noscript></form>
+<form class="form" id="devis-form" novalidate data-mail="yahiaxp86@gmail.com" data-phone="06 08 57 93 40" action="https://formsubmit.co/yahiaxp86@gmail.com" method="post"><input type="hidden" name="_subject" value="Nouvelle demande de devis - AB MIVIA"><input type="hidden" name="_template" value="table"><input type="hidden" name="_replyto" id="f-replyto"><input type="hidden" name="_next" value="https://yahiaxp77.github.io/ab-mivia-site/?devis=envoye#devis"><div class="form-row"><div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" data-required aria-describedby="e-nom"><span class="err" id="e-nom" data-err-for="f-nom"></span></div><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" data-required aria-describedby="e-tel"><span class="err" id="e-tel" data-err-for="f-tel"></span></div></div><div class="form-row"><div class="field"><label for="f-email">E-mail (facultatif)</label><input id="f-email" name="email" type="email" autocomplete="email"></div><div class="field"><label for="f-commune">Commune ou adresse</label><input id="f-commune" name="commune" type="text" autocomplete="address-level2" data-required aria-describedby="e-commune"><span class="err" id="e-commune" data-err-for="f-commune"></span></div></div><div class="field"><label for="f-service">Prestation</label><select id="f-service" name="prestation"><option value="Dépannage et remplacement de vitrages">Dépannage et remplacement de vitrages</option><option value="Double vitrage">Double vitrage</option><option value="Miroirs sur mesure">Miroirs sur mesure</option><option value="Crédences de cuisine">Crédences de cuisine</option><option value="Parois de douche">Parois de douche</option><option value="Vitrines de magasin">Vitrines de magasin</option><option value="Autre demande">Autre demande</option></select></div><div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" rows="5" placeholder="Dimensions, nombre de vitres, étage, délai souhaité…"></textarea></div><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div><p class="consent">Ces informations servent uniquement à répondre à votre demande. Voir les <a href="#mentions-legales">mentions légales</a>.</p><div class="form-actions"><button class="btn btn-urgent" type="submit">Envoyer ma demande <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><span>ou appelez le <a href="tel:+33608579340"><strong>06 08 57 93 40</strong></a></span></div><p class="form-status" role="status" aria-live="polite" hidden></p><noscript><p>JavaScript est désactivé : écrivez-nous à <a href="mailto:yahiaxp86@gmail.com">yahiaxp86@gmail.com</a> ou appelez le 06 08 57 93 40.</p></noscript></form>
 </div></section>
 </template><template id="t-contact">
 <section class="page-hero"><div class="wrap"><div class="copy"><nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="#accueil">Accueil</a></li><li aria-current="page">Devis et contact</li></ol></nav><span class="eyebrow">Contact</span><h1>Demande de devis et contact</h1>
 <p class="lead">Appelez-nous pour une urgence, ou envoyez votre demande : type de vitrage, dimensions, commune.</p></div></div></section>
 <section class="section" id="devis"><div class="wrap two-col">
-<form class="form" id="devis-form" novalidate data-endpoint="https://formsubmit.co/ajax/yahiaxp86@gmail.com" data-mail="yahiaxp86@gmail.com" data-phone="06 08 57 93 40" action="https://formsubmit.co/yahiaxp86@gmail.com" method="post"><input type="hidden" name="_subject" value="Nouvelle demande de devis - AB MIVIA"><input type="hidden" name="_template" value="table"><input type="hidden" name="_replyto" id="f-replyto"><div class="form-row"><div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" data-required aria-describedby="e-nom"><span class="err" id="e-nom" data-err-for="f-nom"></span></div><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" data-required aria-describedby="e-tel"><span class="err" id="e-tel" data-err-for="f-tel"></span></div></div><div class="form-row"><div class="field"><label for="f-email">E-mail (facultatif)</label><input id="f-email" name="email" type="email" autocomplete="email"></div><div class="field"><label for="f-commune">Commune ou adresse</label><input id="f-commune" name="commune" type="text" autocomplete="address-level2" data-required aria-describedby="e-commune"><span class="err" id="e-commune" data-err-for="f-commune"></span></div></div><div class="field"><label for="f-service">Prestation</label><select id="f-service" name="prestation"><option value="Dépannage et remplacement de vitrages">Dépannage et remplacement de vitrages</option><option value="Double vitrage">Double vitrage</option><option value="Miroirs sur mesure">Miroirs sur mesure</option><option value="Crédences de cuisine">Crédences de cuisine</option><option value="Parois de douche">Parois de douche</option><option value="Vitrines de magasin">Vitrines de magasin</option><option value="Autre demande">Autre demande</option></select></div><div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" rows="5" placeholder="Dimensions, nombre de vitres, étage, délai souhaité…"></textarea></div><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div><p class="consent">Ces informations servent uniquement à répondre à votre demande. Voir les <a href="#mentions-legales">mentions légales</a>.</p><div class="form-actions"><button class="btn btn-urgent" type="submit">Envoyer ma demande <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><span>ou appelez le <a href="tel:+33608579340"><strong>06 08 57 93 40</strong></a></span></div><p class="form-status" role="status" aria-live="polite" hidden></p><noscript><p>JavaScript est désactivé : écrivez-nous à <a href="mailto:yahiaxp86@gmail.com">yahiaxp86@gmail.com</a> ou appelez le 06 08 57 93 40.</p></noscript></form>
+<form class="form" id="devis-form" novalidate data-mail="yahiaxp86@gmail.com" data-phone="06 08 57 93 40" action="https://formsubmit.co/yahiaxp86@gmail.com" method="post"><input type="hidden" name="_subject" value="Nouvelle demande de devis - AB MIVIA"><input type="hidden" name="_template" value="table"><input type="hidden" name="_replyto" id="f-replyto"><input type="hidden" name="_next" value="https://yahiaxp77.github.io/ab-mivia-site/?devis=envoye#devis"><div class="form-row"><div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" data-required aria-describedby="e-nom"><span class="err" id="e-nom" data-err-for="f-nom"></span></div><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" data-required aria-describedby="e-tel"><span class="err" id="e-tel" data-err-for="f-tel"></span></div></div><div class="form-row"><div class="field"><label for="f-email">E-mail (facultatif)</label><input id="f-email" name="email" type="email" autocomplete="email"></div><div class="field"><label for="f-commune">Commune ou adresse</label><input id="f-commune" name="commune" type="text" autocomplete="address-level2" data-required aria-describedby="e-commune"><span class="err" id="e-commune" data-err-for="f-commune"></span></div></div><div class="field"><label for="f-service">Prestation</label><select id="f-service" name="prestation"><option value="Dépannage et remplacement de vitrages">Dépannage et remplacement de vitrages</option><option value="Double vitrage">Double vitrage</option><option value="Miroirs sur mesure">Miroirs sur mesure</option><option value="Crédences de cuisine">Crédences de cuisine</option><option value="Parois de douche">Parois de douche</option><option value="Vitrines de magasin">Vitrines de magasin</option><option value="Autre demande">Autre demande</option></select></div><div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" rows="5" placeholder="Dimensions, nombre de vitres, étage, délai souhaité…"></textarea></div><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div><p class="consent">Ces informations servent uniquement à répondre à votre demande. Voir les <a href="#mentions-legales">mentions légales</a>.</p><div class="form-actions"><button class="btn btn-urgent" type="submit">Envoyer ma demande <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><span>ou appelez le <a href="tel:+33608579340"><strong>06 08 57 93 40</strong></a></span></div><p class="form-status" role="status" aria-live="polite" hidden></p><noscript><p>JavaScript est désactivé : écrivez-nous à <a href="mailto:yahiaxp86@gmail.com">yahiaxp86@gmail.com</a> ou appelez le 06 08 57 93 40.</p></noscript></form>
 <aside class="aside">
 <div class="panel urgent"><h3>Urgence vitrage ?</h3><p>Appelez-nous directement.</p>
 <a class="btn btn-urgent" href="tel:+33608579340"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> 06 08 57 93 40</a><a href="tel:+33472512248" style="color:#fff">04 72 51 22 48</a></div>
@@ -986,7 +986,6 @@ p { margin: 0; }
     var form = document.getElementById("devis-form");
     if (!form) return;
     var status = form.querySelector(".form-status");
-    var endpoint = form.getAttribute("data-endpoint") || "";
     var mailTo = form.getAttribute("data-mail") || "";
 
     function setStatus(kind, text) { status.className = "form-status " + kind; status.textContent = text; status.hidden = false; }
@@ -1030,7 +1029,7 @@ p { margin: 0; }
       }
       var replyTo = form.querySelector('[name="_replyto"]');
       if (replyTo) replyTo.value = form.querySelector("#f-email").value.trim();
-      if (!endpoint) {
+      if (!form.action || form.action.indexOf("https://formsubmit.co/") !== 0) {
         openMail();
         setStatus("ok", "Votre messagerie s'ouvre avec la demande prête à envoyer. Si rien ne s'affiche, appelez-nous au " + form.getAttribute("data-phone") + ".");
         return;
@@ -1038,33 +1037,20 @@ p { margin: 0; }
       var button = form.querySelector('button[type="submit"]');
       button.disabled = true;
       setStatus("pending", "Envoi de votre demande en cours…");
-      var controller = new AbortController();
-      var timeout = window.setTimeout(function () { controller.abort(); }, 15000);
-      fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form), signal: controller.signal })
-        .then(function (r) {
-          return r.json().then(function (result) {
-            if (!r.ok || (result.success !== true && result.success !== "true")) throw new Error("FormSubmit delivery failed");
-          });
-        })
-        .then(function () {
-          form.reset();
-          setStatus("ok", "Merci, votre demande est envoyée. Nous vous recontactons rapidement.");
-        })
-        .catch(function () {
-          setStatus("ko", "L'envoi automatique a échoué. Vous pouvez réessayer ou ");
-          var fallback = document.createElement("a");
-          fallback.href = mailtoUrl();
-          fallback.textContent = "préparer un e-mail à " + mailTo;
-          status.appendChild(fallback);
-        })
-        .then(function () {
-          window.clearTimeout(timeout);
-          button.disabled = false;
-        });
+      HTMLFormElement.prototype.submit.call(form);
     });
   }
 
   window.addEventListener("hashchange", route);
   route();
+  if (new URLSearchParams(window.location.search).get("devis") === "envoye") {
+    var sentStatus = document.querySelector("#devis-form .form-status");
+    if (sentStatus) {
+      sentStatus.className = "form-status ok";
+      sentStatus.textContent = "Merci, votre demande a été envoyée. Nous vous recontactons rapidement.";
+      sentStatus.hidden = false;
+      window.history.replaceState(null, "", window.location.pathname + "#devis");
+    }
+  }
 })();
 </script></body></html>
