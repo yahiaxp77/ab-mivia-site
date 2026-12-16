@@ -1036,7 +1036,9 @@ p { margin: 0; }
       }
       var button = form.querySelector('button[type="submit"]');
       button.disabled = true;
-      setStatus("pending", "Envoi de votre demande en cours…");
+      button.setAttribute("aria-label", "Envoi de votre demande en cours");
+      button.textContent = "Envoi en cours…";
+      setStatus("pending", "Votre demande est en cours d’envoi. Merci de patienter quelques instants.");
       HTMLFormElement.prototype.submit.call(form);
     });
   }
@@ -1047,7 +1049,7 @@ p { margin: 0; }
     var sentStatus = document.querySelector("#devis-form .form-status");
     if (sentStatus) {
       sentStatus.className = "form-status ok";
-      sentStatus.textContent = "Merci, votre demande a été envoyée. Nous vous recontactons rapidement.";
+      sentStatus.textContent = "Merci pour votre confiance ! Votre demande a bien été transmise. Nous reviendrons vers vous dans les meilleurs délais.";
       sentStatus.hidden = false;
       window.history.replaceState(null, "", window.location.pathname + "#devis");
     }
