@@ -29,7 +29,6 @@
   --line: #D3E3E1;
   --urgent: #F26A1B;
   --urgent-deep: #D4530A;
-  --stamp: #B84508;
   --on-dark: #CFE0DE;
 
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -138,18 +137,28 @@ p { margin: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-note { font-size: .9375rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
-.hero-visual { position: relative; }
-.hero-visual img { display: block; width: 100%; border-radius: 28px; box-shadow: 0 24px 50px rgba(15,110,106,.18); }
-.stamp {
-  position: absolute; left: -14px; bottom: 28px; transform: rotate(-5deg);
-  background: rgba(255,255,255,.92); border: 3px solid var(--stamp); border-radius: 8px; padding: 4px;
+.hero-visual {
+  position: relative; display: grid; place-items: center; min-height: clamp(300px, 36vw, 470px);
+  overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.9); border-radius: 32px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.98), rgba(226,241,238,.92) 48%, rgba(191,220,214,.9));
+  box-shadow: 0 2px 0 rgba(255,255,255,.8) inset, 0 10px 0 rgba(15,110,106,.08), 0 28px 54px rgba(16,32,31,.2);
+  transform: rotateY(-3deg) rotateX(2deg); transition: transform .35s ease, box-shadow .35s ease;
 }
-.stamp div {
-  border: 1.5px solid var(--stamp); border-radius: 4px; padding: 8px 18px; text-align: center;
-  font-family: var(--display); font-weight: 700; text-transform: uppercase; color: var(--stamp); line-height: 1.1;
+.hero-visual::before, .hero-visual::after {
+  position: absolute; z-index: -1; content: ""; border: 1px solid rgba(15,110,106,.16); border-radius: 50%;
 }
-.stamp small { display: block; font-size: .875rem; letter-spacing: .04em; }
-.stamp b { display: block; font-size: 1.5rem; }
+.hero-visual::before { width: 76%; aspect-ratio: 1; }
+.hero-visual::after { width: 94%; aspect-ratio: 1; }
+.heritage-card {
+  display: grid; place-content: center; justify-items: center; gap: 14px; width: min(68%, 330px);
+  aspect-ratio: 1; padding: 28px; border: 1px solid rgba(255,255,255,.85); border-radius: 50%;
+  background: linear-gradient(145deg, #176b68, #0d4847); color: #fff; text-align: center;
+  box-shadow: 0 2px 0 rgba(255,255,255,.2) inset, 0 18px 36px rgba(13,72,71,.28), 0 0 0 10px rgba(255,255,255,.24);
+  transform: translateZ(24px);
+}
+.heritage-card strong { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.45rem); line-height: 1.05; }
+.heritage-card span { width: 46px; height: 2px; background: #d7b87a; }
+.heritage-card small { font-size: .98rem; letter-spacing: .04em; }
 
 /* ---------- Pages intérieures ---------- */
 .page-hero {
@@ -315,7 +324,6 @@ p { margin: 0; }
   .trust li:nth-child(3) { border-left: 0; }
   .trust li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stamp { left: 10px; }
 }
 @media (max-width: 640px) {
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
@@ -347,13 +355,14 @@ p { margin: 0; }
 .site-header { box-shadow: 0 8px 24px rgba(16,32,31,.08); }
 .hero, .page-hero { perspective: 1400px; }
 .hero-visual, .page-hero figure { transform-style: preserve-3d; perspective: 1000px; }
-.hero-visual img, .page-hero figure img {
+.page-hero figure img {
   border: 1px solid rgba(255,255,255,.9);
   box-shadow: 0 2px 0 rgba(255,255,255,.8) inset, 0 10px 0 rgba(15,110,106,.08), 0 28px 54px rgba(16,32,31,.2);
   transform: rotateY(-3deg) rotateX(2deg) translateZ(10px);
   transition: transform .35s ease, box-shadow .35s ease;
 }
-.hero-visual:hover img, .page-hero figure:hover img {
+.hero-visual:hover { transform: rotateY(0) rotateX(0) translateZ(14px); box-shadow: 0 2px 0 rgba(255,255,255,.9) inset, 0 12px 0 rgba(15,110,106,.08), 0 36px 64px rgba(16,32,31,.24); }
+.page-hero figure:hover img {
   transform: rotateY(0) rotateX(0) translateZ(24px);
   box-shadow: 0 2px 0 rgba(255,255,255,.9) inset, 0 12px 0 rgba(15,110,106,.08), 0 36px 64px rgba(16,32,31,.24);
 }
@@ -389,7 +398,7 @@ p { margin: 0; }
 }
 .trust { box-shadow: 0 10px 24px rgba(16,32,31,.12); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-visual img, .page-hero figure img { transform: none; }
+  .hero-visual, .heritage-card, .page-hero figure img { transform: none; }
   .card:hover, .review:hover, .panel:not(.urgent):hover, .map-card:hover, .faq details:hover,
   .btn:hover, .btn:active { transform: none; }
 }
@@ -402,7 +411,7 @@ p { margin: 0; }
 <div class="hero-actions"><a class="btn btn-urgent" href="tel:+33608579340"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Appeler le 06 08 57 93 40</a><a class="btn btn-ghost" href="#devis">Demander un devis</a></div>
 <p class="hero-note"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> 112-114 rue Gabriel Péri, 69200 Vénissieux</span></p>
 </div>
-<div class="hero-visual"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=85" alt="Façade vitrée contemporaine, illustration de nos travaux de vitrerie" width="640" height="520" fetchpriority="high"><div class="stamp"><div><small>De père en fils</small><b>depuis 1984</b></div></div></div>
+<div class="hero-visual" aria-label="De père en fils, entreprise familiale depuis 1984"><div class="heritage-card"><strong>De père en fils</strong><span aria-hidden="true"></span><small>Entreprise familiale depuis 1984</small></div></div>
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
