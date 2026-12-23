@@ -6,6 +6,8 @@ Le site est une page HTML autonome (`index.html`) avec les photos fournies pour 
 
 Les identifiants EmailJS utilisés côté navigateur sont une clé publique et des identifiants de service/modèle ; aucune clé privée n’est publiée. Dans EmailJS, autoriser l’origine `https://yahiaxp77.github.io` pour le site GitHub Pages. Les photos sont illustratives et ne représentent pas des chantiers d’AB MIVIA.
 
+La page des mentions légales contient une version provisoire des conditions générales d’intervention ; les coordonnées du médiateur de la consommation restent à compléter et les conditions sont à faire valider par AB MIVIA. Le bandeau de confidentialité permet de mémoriser une préférence d’affichage dans `localStorage` ; aucun cookie de suivi ou service d’analyse n’est actuellement activé.
+
 Le site est publié avec GitHub Pages à l’adresse :
 
 https://yahiaxp77.github.io/ab-mivia-site/
