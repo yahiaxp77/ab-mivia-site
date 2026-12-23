@@ -140,25 +140,24 @@ p { margin: 0; }
 .hero-visual {
   position: relative; display: grid; place-items: center; min-height: clamp(300px, 36vw, 470px);
   overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.9); border-radius: 32px;
-  background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.98), rgba(226,241,238,.92) 48%, rgba(191,220,214,.9));
+  background: #e6f0ed;
   box-shadow: 0 2px 0 rgba(255,255,255,.8) inset, 0 10px 0 rgba(15,110,106,.08), 0 28px 54px rgba(16,32,31,.2);
   transform: rotateY(-3deg) rotateX(2deg); transition: transform .35s ease, box-shadow .35s ease;
 }
-.hero-visual::before, .hero-visual::after {
-  position: absolute; z-index: -1; content: ""; border: 1px solid rgba(15,110,106,.16); border-radius: 50%;
-}
-.hero-visual::before { width: 76%; aspect-ratio: 1; }
-.hero-visual::after { width: 94%; aspect-ratio: 1; }
+.family-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.family-scene .glass-glint { animation: glass-glint 8s ease-in-out infinite; }
+.family-scene .child-wave { transform-box: fill-box; transform-origin: 0% 50%; animation: child-wave 4.5s ease-in-out infinite; }
+@keyframes glass-glint { 0%, 15% { transform: translateX(-120px); opacity: 0; } 38% { opacity: .48; } 65%, 100% { transform: translateX(180px); opacity: 0; } }
+@keyframes child-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
 .heritage-card {
-  display: grid; place-content: center; justify-items: center; gap: 14px; width: min(68%, 330px);
-  aspect-ratio: 1; padding: 28px; border: 1px solid rgba(255,255,255,.85); border-radius: 50%;
-  background: linear-gradient(145deg, #176b68, #0d4847); color: #fff; text-align: center;
-  box-shadow: 0 2px 0 rgba(255,255,255,.2) inset, 0 18px 36px rgba(13,72,71,.28), 0 0 0 10px rgba(255,255,255,.24);
+  position: absolute; left: clamp(16px, 4vw, 30px); bottom: clamp(16px, 4vw, 28px); z-index: 1;
+  display: grid; gap: 6px; padding: 16px 21px; border: 1px solid rgba(255,255,255,.72); border-radius: 16px;
+  background: rgba(13,72,71,.9); color: #fff; text-align: left; backdrop-filter: blur(12px);
+  box-shadow: 0 2px 0 rgba(255,255,255,.2) inset, 0 18px 36px rgba(13,72,71,.28);
   transform: translateZ(24px);
 }
-.heritage-card strong { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.45rem); line-height: 1.05; }
-.heritage-card span { width: 46px; height: 2px; background: #d7b87a; }
-.heritage-card small { font-size: .98rem; letter-spacing: .04em; }
+.heritage-card strong { font-family: var(--display); font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.05; }
+.heritage-card small { font-size: .94rem; letter-spacing: .03em; }
 
 /* ---------- Pages intérieures ---------- */
 .page-hero {
@@ -429,7 +428,80 @@ p { margin: 0; }
 <div class="hero-actions"><a class="btn btn-urgent" href="tel:+33608579340"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Appeler le 06 08 57 93 40</a><a class="btn btn-ghost" href="#devis">Demander un devis</a></div>
 <p class="hero-note"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> 112-114 rue Gabriel Péri, 69200 Vénissieux</span></p>
 </div>
-<div class="hero-visual" aria-label="De père en fils, entreprise familiale depuis 1984"><div class="heritage-card"><strong>De père en fils</strong><span aria-hidden="true"></span><small>Entreprise familiale depuis 1984</small></div></div>
+<div class="hero-visual">
+<svg class="family-scene" viewBox="0 0 640 480" role="img" aria-labelledby="family-scene-title family-scene-desc" preserveAspectRatio="xMidYMid slice">
+<title id="family-scene-title">Un père répare une fenêtre avec l’aide de son enfant</title>
+<desc id="family-scene-desc">Illustration animée : le père travaille près de la fenêtre tandis que son enfant l’aide en tenant le plan à distance du vitrage.</desc>
+<defs>
+<linearGradient id="scene-wall" x2="0" y2="1"><stop stop-color="#f8f6ef"/><stop offset="1" stop-color="#e4eee9"/></linearGradient>
+<linearGradient id="scene-glass" x2="1" y2="1"><stop stop-color="#c5e8e8"/><stop offset=".55" stop-color="#a9d8da"/><stop offset="1" stop-color="#e7f2eb"/></linearGradient>
+<linearGradient id="scene-frame" x2="1" y2="1"><stop stop-color="#617a76"/><stop offset="1" stop-color="#304d4a"/></linearGradient>
+<linearGradient id="scene-shirt" x2="0" y2="1"><stop stop-color="#2a7772"/><stop offset="1" stop-color="#155553"/></linearGradient>
+<linearGradient id="scene-child-shirt" x2="0" y2="1"><stop stop-color="#e8b66c"/><stop offset="1" stop-color="#ca8345"/></linearGradient>
+<clipPath id="window-clip"><rect x="375" y="72" width="207" height="267" rx="3"/></clipPath>
+</defs>
+<rect width="640" height="480" fill="url(#scene-wall)"/>
+<circle cx="95" cy="90" r="52" fill="#fff" opacity=".38"/>
+<path d="M0 370H640V480H0Z" fill="#d4e0d9"/>
+<path d="M0 371H640" stroke="#b8cbc2" stroke-width="3"/>
+<ellipse cx="320" cy="414" rx="244" ry="25" fill="#81978e" opacity=".18"/>
+<rect x="360" y="54" width="238" height="300" rx="12" fill="url(#scene-frame)"/>
+<rect x="372" y="66" width="214" height="276" rx="4" fill="url(#scene-glass)"/>
+<g clip-path="url(#window-clip)">
+<path d="M377 75L448 75L410 340L377 340Z" fill="#fff" opacity=".16"/>
+<path d="M505 73L573 73L535 340L475 340Z" fill="#fff" opacity=".12"/>
+<path class="glass-glint" d="M470 55L500 55L430 360L400 360Z" fill="#fff"/>
+<path d="M374 259H585" stroke="#a2c9c7" stroke-width="3" opacity=".7"/>
+</g>
+<path d="M480 67V342M373 205H585" stroke="#59736f" stroke-width="8"/>
+<path d="M480 68V342M373 205H585" stroke="#d8e7df" stroke-width="2" opacity=".8"/>
+<rect x="352" y="350" width="254" height="12" rx="4" fill="#78928a"/>
+<path d="M386 378H527" stroke="#aabdb4" stroke-width="4" stroke-linecap="round"/>
+<g aria-hidden="true">
+<path d="M378 305L359 394Q378 403 397 395L411 316Z" fill="#345b58"/>
+<path d="M411 313L421 394Q442 400 459 390L446 301Z" fill="#294c4a"/>
+<path d="M352 390Q376 385 400 397L396 408H347Q341 402 352 390Z" fill="#293d3b"/>
+<path d="M418 390Q439 384 460 393L467 403Q463 410 416 405Z" fill="#293d3b"/>
+<path d="M359 213Q384 190 424 202L447 301Q411 325 369 307Z" fill="url(#scene-shirt)"/>
+<path d="M375 218L405 222L397 306L368 301Z" fill="#246965"/>
+<path d="M386 189L389 211L418 212L415 188Z" fill="#c9825f"/>
+<ellipse cx="405" cy="158" rx="31" ry="38" fill="#d99570"/>
+<path d="M375 157Q371 119 407 119Q438 120 437 151L428 143L421 131Q403 144 378 142Z" fill="#3c3935"/>
+<path d="M430 163Q421 174 407 175" fill="none" stroke="#784b3e" stroke-width="3" stroke-linecap="round"/>
+<path d="M392 160H397" stroke="#343532" stroke-width="3" stroke-linecap="round"/>
+<path d="M370 225Q354 204 371 178L384 184L389 217Z" fill="#d99570"/>
+<path d="M368 183Q375 173 388 181L384 193L371 194Z" fill="#f3f5ef"/>
+<path d="M428 224Q449 203 451 176L438 169Q425 192 409 199Z" fill="#d99570"/>
+<path d="M435 173Q442 163 454 170L451 182L439 184Z" fill="#f3f5ef"/>
+<path d="M445 172L459 169" stroke="#385d59" stroke-width="5" stroke-linecap="round"/>
+<circle cx="461" cy="169" r="11" fill="#416b68" stroke="#eef5ef" stroke-width="3"/>
+<circle cx="461" cy="169" r="4" fill="#d7e8e3"/>
+</g>
+<g aria-hidden="true">
+<path d="M166 321L158 396Q174 403 188 396L196 321Z" fill="#496276"/>
+<path d="M197 321L207 397Q223 402 237 394L226 316Z" fill="#3c5368"/>
+<path d="M155 394Q173 390 190 399L188 407H151Q148 401 155 394Z" fill="#34464c"/>
+<path d="M207 395Q225 390 240 397L245 405H209Z" fill="#34464c"/>
+<path d="M165 258Q190 245 215 259L229 326Q194 340 161 325Z" fill="url(#scene-child-shirt)"/>
+<path d="M181 242L183 260L203 260L205 240Z" fill="#d38d64"/>
+<ellipse cx="193" cy="217" rx="25" ry="30" fill="#e1a47d"/>
+<path d="M168 216Q166 183 194 184Q220 185 219 211L213 199L202 194Q189 205 170 202Z" fill="#503e32"/>
+<path d="M184 220H188" stroke="#343532" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M199 220H203" stroke="#343532" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M188 231Q194 235 200 231" fill="none" stroke="#a45f4d" stroke-width="2" stroke-linecap="round"/>
+<path d="M166 270Q151 285 164 299L184 290Z" fill="#e1a47d"/>
+<g class="child-wave">
+<path d="M211 270Q231 280 250 287" fill="none" stroke="#e1a47d" stroke-width="13" stroke-linecap="round"/>
+<path d="M246 283Q252 279 258 285" fill="none" stroke="#e1a47d" stroke-width="10" stroke-linecap="round"/>
+<rect x="252" y="267" width="59" height="75" rx="4" fill="#f7f3e5" stroke="#667b71" stroke-width="4"/>
+<path d="M263 281H300M263 291H295M263 302H299M263 313H286" stroke="#9db0a4" stroke-width="3" stroke-linecap="round"/>
+<path d="M269 325L278 333L295 316" fill="none" stroke="#d19b54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M38 365H93" stroke="#b1c8bd" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>
+<div class="heritage-card"><strong>De père en fils</strong><small>Entreprise familiale depuis 1984</small></div>
+</div>
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
